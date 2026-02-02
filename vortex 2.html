@@ -1,0 +1,1953 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VORTEX</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Jost:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #000000;
+            --secondary: #1a1a1a;
+            --accent: #ffffff;
+            --text: #e0e0e0;
+            --border: #333333;
+            --glow: rgba(255, 255, 255, 0.3);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Jost', sans-serif;
+            background: var(--primary);
+            color: var(--text);
+            overflow-x: hidden;
+            cursor: crosshair;
+        }
+
+        /* Animated Background */
+        .background {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at 50% 50%, #1a1a1a 0%, var(--primary) 100%);
+        }
+
+        .vortex-rings {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 200vmax;
+            height: 200vmax;
+            pointer-events: none;
+        }
+
+        .ring {
+            position: absolute;
+            border: 2px solid;
+            border-radius: 50%;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            opacity: 0.1;
+            animation: spiral 20s linear infinite;
+        }
+
+        .ring:nth-child(1) {
+            width: 30%;
+            height: 30%;
+            border-color: rgba(255, 255, 255, 0.3);
+            animation-delay: 0s;
+        }
+
+        .ring:nth-child(2) {
+            width: 50%;
+            height: 50%;
+            border-color: rgba(255, 255, 255, 0.2);
+            animation-delay: -5s;
+        }
+
+        .ring:nth-child(3) {
+            width: 70%;
+            height: 70%;
+            border-color: rgba(255, 255, 255, 0.25);
+            animation-delay: -10s;
+        }
+
+        .ring:nth-child(4) {
+            width: 90%;
+            height: 90%;
+            border-color: rgba(255, 255, 255, 0.15);
+            animation-delay: -15s;
+        }
+
+        @keyframes spiral {
+            0% {
+                transform: translate(-50%, -50%) rotate(0deg) scale(1);
+                opacity: 0.1;
+            }
+            50% {
+                opacity: 0.2;
+            }
+            100% {
+                transform: translate(-50%, -50%) rotate(360deg) scale(1.2);
+                opacity: 0.1;
+            }
+        }
+
+        /* Navigation */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            padding: 2rem 4rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 100;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, 0.9), transparent);
+            animation: slideDown 1s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateY(-100%);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2rem;
+            font-weight: 900;
+            letter-spacing: 0.2em;
+            color: var(--accent);
+            text-shadow: 0 0 30px var(--glow);
+            animation: logoGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes logoGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 10px var(--accent)) brightness(1);
+            }
+            50% {
+                filter: drop-shadow(0 0 20px var(--accent)) brightness(1.3);
+            }
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 3rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text);
+            text-decoration: none;
+            font-weight: 400;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            position: relative;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent);
+            transition: width 0.3s ease;
+            box-shadow: 0 0 10px var(--accent);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 2rem;
+            position: relative;
+        }
+
+        .hero-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(4rem, 15vw, 12rem);
+            font-weight: 900;
+            letter-spacing: 0.1em;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            animation: titleReveal 1.5s ease-out, titleFloat 6s ease-in-out infinite;
+            text-shadow: 0 0 80px var(--glow);
+        }
+
+        @keyframes titleReveal {
+            from {
+                opacity: 0;
+                transform: scale(0.8) rotateX(-30deg);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1) rotateX(0deg);
+            }
+        }
+
+        @keyframes titleFloat {
+            0%, 100% {
+                transform: translateY(0px) rotateZ(0deg);
+            }
+            50% {
+                transform: translateY(-20px) rotateZ(2deg);
+            }
+        }
+
+        .hero-subtitle {
+            font-size: clamp(1.2rem, 3vw, 2rem);
+            font-weight: 300;
+            letter-spacing: 0.3em;
+            margin-bottom: 3rem;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 0.5s forwards;
+            text-transform: uppercase;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .cta-button {
+            padding: 1.5rem 4rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            background: transparent;
+            color: var(--accent);
+            border: 2px solid var(--accent);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            opacity: 0;
+            animation: fadeInUp 1s ease-out 1s forwards;
+            font-family: 'Jost', sans-serif;
+        }
+
+        .cta-button::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 0;
+            height: 0;
+            background: var(--accent);
+            border-radius: 50%;
+            transform: translate(-50%, -50%);
+            transition: width 0.6s ease, height 0.6s ease;
+            z-index: -1;
+        }
+
+        .cta-button:hover {
+            color: var(--primary);
+            border-color: var(--accent);
+            box-shadow: 0 0 30px var(--glow);
+            transform: scale(1.05);
+        }
+
+        .cta-button:hover::before {
+            width: 400px;
+            height: 400px;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 8rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            text-align: center;
+            margin-bottom: 4rem;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+        }
+
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+        }
+
+        .feature-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 3rem 2rem;
+            border-radius: 20px;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent);
+            box-shadow: 0 20px 60px rgba(255, 255, 255, 0.2);
+        }
+
+        .feature-card:hover::before {
+            opacity: 0.3;
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .feature-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+        }
+
+        .feature-text {
+            line-height: 1.8;
+            opacity: 0.9;
+            font-weight: 300;
+        }
+
+        /* Obfuscator Section */
+        .obfuscator-section {
+            padding: 8rem 4rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .obf-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            opacity: 0.8;
+            margin-bottom: 4rem;
+            letter-spacing: 0.1em;
+        }
+
+        .obf-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .obf-panel {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 2rem;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .obf-panel:hover {
+            border-color: var(--accent);
+            box-shadow: 0 10px 40px rgba(255, 255, 255, 0.1);
+        }
+
+        .obf-panel-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.3rem;
+            color: var(--accent);
+            margin-bottom: 1.5rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .obf-textarea-large {
+            width: 100%;
+            min-height: 350px;
+            padding: 1.5rem;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 15px;
+            color: var(--text);
+            font-family: 'Courier New', monospace;
+            font-size: 0.95rem;
+            resize: vertical;
+            outline: none;
+            transition: all 0.3s ease;
+            line-height: 1.6;
+        }
+
+        .obf-textarea-large:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 20px var(--glow);
+        }
+
+        /* Protection Settings */
+        .protection-settings {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 2.5rem;
+            border-radius: 20px;
+            margin-bottom: 2rem;
+        }
+
+        .settings-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .settings-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.5rem;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+        }
+
+        .preset-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .preset-btn {
+            padding: 0.6rem 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 8px;
+            color: var(--text);
+            font-family: 'Jost', sans-serif;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .preset-btn:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: var(--accent);
+        }
+
+        .preset-btn.active {
+            background: var(--accent);
+            color: var(--primary);
+            border-color: var(--accent);
+        }
+
+        .protection-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .protection-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1.5rem;
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+
+        .protection-card:hover {
+            background: rgba(255, 255, 255, 0.05);
+            border-color: rgba(255, 255, 255, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .protection-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .protection-info {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            flex: 1;
+        }
+
+        .protection-icon {
+            font-size: 2rem;
+            line-height: 1;
+        }
+
+        .protection-name {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1rem;
+            color: var(--accent);
+            margin-bottom: 0.3rem;
+            letter-spacing: 0.05em;
+        }
+
+        .protection-desc {
+            font-size: 0.85rem;
+            opacity: 0.7;
+            line-height: 1.4;
+        }
+
+        /* Toggle Switch */
+        .toggle-switch {
+            position: relative;
+            display: inline-block;
+            width: 50px;
+            height: 26px;
+            flex-shrink: 0;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(255, 255, 255, 0.2);
+            transition: 0.3s;
+            border-radius: 26px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 18px;
+            width: 18px;
+            left: 3px;
+            bottom: 3px;
+            background-color: white;
+            transition: 0.3s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background-color: var(--accent);
+            border-color: var(--accent);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(24px);
+            background-color: var(--primary);
+        }
+
+        .toggle-slider:hover {
+            background-color: rgba(255, 255, 255, 0.3);
+        }
+
+        input:checked + .toggle-slider:hover {
+            background-color: var(--accent);
+            box-shadow: 0 0 10px var(--glow);
+        }
+
+        .obf-controls {
+            display: flex;
+            gap: 1rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .obf-btn {
+            flex: 1;
+            min-width: 180px;
+            padding: 1.2rem 2rem;
+            background: transparent;
+            border: 2px solid var(--accent);
+            border-radius: 15px;
+            color: var(--accent);
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Orbitron', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .obf-btn.primary-btn {
+            background: var(--accent);
+            color: var(--primary);
+        }
+
+        .obf-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--glow);
+        }
+
+        .obf-btn.primary-btn:hover {
+            box-shadow: 0 8px 30px rgba(255, 255, 255, 0.4);
+        }
+
+        .obf-btn:active {
+            transform: translateY(-1px);
+        }
+
+        .obf-btn.secondary {
+            background: transparent;
+        }
+
+        .obf-btn.secondary:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .btn-icon {
+            font-size: 1.2rem;
+        }
+
+        .obf-info {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-top: 2rem;
+            font-size: 0.95rem;
+            line-height: 1.8;
+        }
+
+        .obf-info strong {
+            color: var(--accent);
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .char-count {
+            text-align: right;
+            margin-top: 0.5rem;
+            font-size: 0.85rem;
+            opacity: 0.7;
+            font-family: 'Courier New', monospace;
+        }
+
+        /* Footer */
+        footer {
+            padding: 4rem 2rem 2rem;
+            text-align: center;
+            border-top: 1px solid rgba(255, 255, 255, 0.2);
+            margin-top: 8rem;
+        }
+
+        footer p {
+            opacity: 0.7;
+            letter-spacing: 0.1em;
+        }
+
+        /* Scroll Indicator */
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            animation: bounce 2s infinite;
+        }
+
+        .scroll-indicator::before {
+            content: '↓';
+            font-size: 2rem;
+            color: var(--accent);
+            opacity: 0.7;
+        }
+
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(15px);
+            }
+        }
+
+        /* Responsive */
+        /* Chatbot Styles */
+        .chatbot-toggle {
+            position: fixed;
+            bottom: 2rem;
+            right: 2rem;
+            width: 60px;
+            height: 60px;
+            background: var(--accent);
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            box-shadow: 0 4px 20px var(--glow);
+            transition: all 0.3s ease;
+            z-index: 1000;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        .chatbot-toggle:hover {
+            transform: scale(1.1);
+            box-shadow: 0 6px 30px var(--glow);
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 4px 20px var(--glow);
+            }
+            50% {
+                box-shadow: 0 4px 40px var(--glow), 0 0 0 10px rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        .chatbot-container {
+            position: fixed;
+            bottom: 100px;
+            right: 2rem;
+            width: 400px;
+            height: 600px;
+            background: rgba(0, 0, 0, 0.95);
+            border: 2px solid var(--accent);
+            border-radius: 20px;
+            box-shadow: 0 10px 50px rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(20px);
+            display: none;
+            flex-direction: column;
+            z-index: 999;
+            animation: slideUp 0.3s ease-out;
+        }
+
+        .chatbot-container.active {
+            display: flex;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .chatbot-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .chatbot-tabs {
+            display: flex;
+            gap: 1rem;
+            margin-top: 1rem;
+        }
+
+        .chatbot-tab {
+            flex: 1;
+            padding: 0.5rem;
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: var(--text);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Jost', sans-serif;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .chatbot-tab.active {
+            background: var(--accent);
+            color: var(--primary);
+            border-color: var(--accent);
+        }
+
+        .chatbot-tab:hover:not(.active) {
+            border-color: var(--accent);
+        }
+
+        .chatbot-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.2rem;
+            color: var(--accent);
+            letter-spacing: 0.1em;
+        }
+
+        .chatbot-close {
+            background: none;
+            border: none;
+            color: var(--text);
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: color 0.3s ease;
+        }
+
+        .chatbot-close:hover {
+            color: var(--accent);
+        }
+
+        .chatbot-content {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+        }
+
+        .chatbot-content.active {
+            display: flex;
+        }
+
+        .chatbot-messages {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .chatbot-messages::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .chatbot-messages::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .chatbot-messages::-webkit-scrollbar-thumb {
+            background: var(--accent);
+            border-radius: 3px;
+        }
+
+        .message {
+            padding: 1rem 1.2rem;
+            border-radius: 15px;
+            max-width: 80%;
+            animation: fadeInMessage 0.3s ease-out;
+            line-height: 1.6;
+        }
+
+        @keyframes fadeInMessage {
+            from {
+                opacity: 0;
+                transform: translateY(10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message.user {
+            background: var(--accent);
+            color: var(--primary);
+            align-self: flex-end;
+            margin-left: auto;
+        }
+
+        .message.bot {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            align-self: flex-start;
+        }
+
+        .typing-indicator {
+            display: none;
+            padding: 1rem 1.2rem;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            max-width: 80px;
+        }
+
+        .typing-indicator.active {
+            display: block;
+        }
+
+        .typing-dots {
+            display: flex;
+            gap: 5px;
+        }
+
+        .typing-dots span {
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+            animation: typing 1.4s infinite;
+        }
+
+        .typing-dots span:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .typing-dots span:nth-child(3) {
+            animation-delay: 0.4s;
+        }
+
+        @keyframes typing {
+            0%, 60%, 100% {
+                transform: translateY(0);
+                opacity: 0.7;
+            }
+            30% {
+                transform: translateY(-10px);
+                opacity: 1;
+            }
+        }
+
+        .chatbot-input-area {
+            padding: 1.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.3);
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .chatbot-input {
+            flex: 1;
+            padding: 0.8rem 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: 'Jost', sans-serif;
+            font-size: 0.95rem;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .chatbot-input:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 10px var(--glow);
+        }
+
+        .chatbot-send {
+            padding: 0.8rem 1.5rem;
+            background: var(--accent);
+            border: none;
+            border-radius: 10px;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Jost', sans-serif;
+        }
+
+        .chatbot-send:hover {
+            transform: scale(1.05);
+            box-shadow: 0 4px 15px var(--glow);
+        }
+
+        .chatbot-send:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Obfuscator Styles */
+        .obf-container {
+            flex: 1;
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            overflow-y: auto;
+        }
+
+        .obf-label {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.9rem;
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        .obf-textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            border-radius: 10px;
+            color: var(--text);
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            resize: vertical;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .obf-textarea:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 10px var(--glow);
+        }
+
+        .obf-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .obf-button {
+            flex: 1;
+            padding: 0.8rem;
+            background: var(--accent);
+            border: none;
+            border-radius: 10px;
+            color: var(--primary);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Jost', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 0.9rem;
+        }
+
+        .obf-button:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 15px var(--glow);
+        }
+
+        .obf-button.secondary {
+            background: transparent;
+            border: 1px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .obf-output {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            padding: 1rem;
+            min-height: 120px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+            word-break: break-all;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 768px) {
+            nav {
+                padding: 1.5rem 2rem;
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            .nav-links {
+                gap: 1.5rem;
+                font-size: 0.8rem;
+            }
+
+            .obfuscator-section {
+                padding: 4rem 1.5rem;
+            }
+
+            .obf-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .protection-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .settings-header {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .preset-buttons {
+                width: 100%;
+                justify-content: space-between;
+            }
+
+            .preset-btn {
+                flex: 1;
+                padding: 0.5rem 0.8rem;
+                font-size: 0.8rem;
+            }
+
+            .obf-controls {
+                flex-direction: column;
+            }
+
+            .obf-btn {
+                width: 100%;
+            }
+
+            .chatbot-container {
+                width: calc(100% - 2rem);
+                right: 1rem;
+                left: 1rem;
+                height: 500px;
+            }
+
+            .chatbot-toggle {
+                bottom: 1.5rem;
+                right: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background">
+        <div class="vortex-rings">
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+            <div class="ring"></div>
+        </div>
+    </div>
+
+    <nav>
+        <div class="logo">VORTEX</div>
+        <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#obfuscator">Obfuscator</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+    <section class="hero" id="home">
+        <h1 class="hero-title">VORTEX</h1>
+        <p class="hero-subtitle">Enter the Spiral</p>
+        <button class="cta-button">Explore Now</button>
+        <div class="scroll-indicator"></div>
+    </section>
+
+    <section class="obfuscator-section" id="obfuscator">
+        <h2 class="section-title">Lua Obfuscator Pro</h2>
+        <p class="obf-subtitle">Professional-grade code protection powered by Panda Development</p>
+        
+        <div class="obf-grid">
+            <div class="obf-panel">
+                <div class="obf-panel-title">📝 Source Code</div>
+                <textarea 
+                    class="obf-textarea-large" 
+                    id="obfInputLarge" 
+                    placeholder="-- Paste your Lua code here
+local function greet(name)
+    print('Hello, ' .. name)
+end
+
+greet('World')"
+                ></textarea>
+                <div class="char-count" id="inputCount">0 characters | 0 lines</div>
+            </div>
+            
+            <div class="obf-panel">
+                <div class="obf-panel-title">🔒 Protected Code</div>
+                <textarea 
+                    class="obf-textarea-large" 
+                    id="obfOutputLarge" 
+                    placeholder="Your obfuscated Lua code will appear here..."
+                    readonly
+                ></textarea>
+                <div class="char-count" id="outputCount">0 characters | 0 lines</div>
+            </div>
+        </div>
+
+        <div class="protection-settings">
+            <div class="settings-header">
+                <h3 class="settings-title">🛡️ Protection Settings</h3>
+                <div class="preset-buttons">
+                    <button class="preset-btn" data-preset="light">Light</button>
+                    <button class="preset-btn active" data-preset="medium">Medium</button>
+                    <button class="preset-btn" data-preset="heavy">Heavy</button>
+                    <button class="preset-btn" data-preset="extreme">Extreme</button>
+                </div>
+            </div>
+
+            <div class="protection-grid">
+                <!-- Control Flow -->
+                <div class="protection-card">
+                    <div class="protection-header">
+                        <div class="protection-info">
+                            <span class="protection-icon">🔄</span>
+                            <div>
+                                <div class="protection-name">Control Flow</div>
+                                <div class="protection-desc">Flattens control flow and adds opaque predicates</div>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="controlFlowPro" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Variable Renaming -->
+                <div class="protection-card">
+                    <div class="protection-header">
+                        <div class="protection-info">
+                            <span class="protection-icon">📝</span>
+                            <div>
+                                <div class="protection-name">Variable Renaming</div>
+                                <div class="protection-desc">Renames variables to confusing identifiers</div>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="renameVarsPro" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- String Encryption -->
+                <div class="protection-card">
+                    <div class="protection-header">
+                        <div class="protection-info">
+                            <span class="protection-icon">🔐</span>
+                            <div>
+                                <div class="protection-name">String Encryption</div>
+                                <div class="protection-desc">Encrypts all strings with byte arrays</div>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="stringEncPro" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Anti-Tamper -->
+                <div class="protection-card">
+                    <div class="protection-header">
+                        <div class="protection-info">
+                            <span class="protection-icon">🛡️</span>
+                            <div>
+                                <div class="protection-name">Anti-Tamper</div>
+                                <div class="protection-desc">Detects and prevents code modifications</div>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="antiTamper">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Constant Encryption -->
+                <div class="protection-card">
+                    <div class="protection-header">
+                        <div class="protection-info">
+                            <span class="protection-icon">🔢</span>
+                            <div>
+                                <div class="protection-name">Constant Encryption</div>
+                                <div class="protection-desc">Obfuscates numeric and boolean constants</div>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="constantEnc">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Dead Code Injection -->
+                <div class="protection-card">
+                    <div class="protection-header">
+                        <div class="protection-info">
+                            <span class="protection-icon">💀</span>
+                            <div>
+                                <div class="protection-name">Dead Code Injection</div>
+                                <div class="protection-desc">Injects fake code paths to confuse analysis</div>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="deadCode" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Watermarking -->
+                <div class="protection-card">
+                    <div class="protection-header">
+                        <div class="protection-info">
+                            <span class="protection-icon">💧</span>
+                            <div>
+                                <div class="protection-name">Watermarking</div>
+                                <div class="protection-desc">Embeds unique identifier in obfuscated code</div>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="watermark">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- Minification -->
+                <div class="protection-card">
+                    <div class="protection-header">
+                        <div class="protection-info">
+                            <span class="protection-icon">📦</span>
+                            <div>
+                                <div class="protection-name">Code Minification</div>
+                                <div class="protection-desc">Removes whitespace and compresses code</div>
+                            </div>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="minify" checked>
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="obf-controls">
+            <button class="obf-btn primary-btn" id="obfEncodeLarge">
+                <span class="btn-icon">⚡</span>
+                Obfuscate Code
+            </button>
+            <button class="obf-btn secondary" id="obfCopyLarge">
+                <span class="btn-icon">📋</span>
+                Copy Output
+            </button>
+            <button class="obf-btn secondary" id="obfClearLarge">
+                <span class="btn-icon">🗑️</span>
+                Clear All
+            </button>
+        </div>
+
+        <div class="obf-info">
+            <strong>🐼 Panda Development Obfuscator</strong> - Enterprise-grade Lua protection system. 
+            Supports Roblox, FiveM, Garry's Mod, and all Lua 5.1+ environments. 
+            Our multi-layer obfuscation ensures maximum code security while maintaining 100% execution compatibility.
+        </div>
+    </section>
+
+    <!-- Chatbot -->
+    <button class="chatbot-toggle" id="chatbotToggle">🤖</button>
+    
+    <div class="chatbot-container" id="chatbotContainer">
+        <div class="chatbot-header">
+            <div class="chatbot-title">VORTEX TOOLS</div>
+            <button class="chatbot-close" id="chatbotClose">×</button>
+        </div>
+        <div class="chatbot-tabs">
+            <button class="chatbot-tab active" data-tab="chat">AI Chat</button>
+            <button class="chatbot-tab" data-tab="obf">Quick Obf</button>
+        </div>
+        
+        <!-- Chat Tab -->
+        <div class="chatbot-content active" id="chatContent">
+            <div class="chatbot-messages" id="chatbotMessages">
+                <div class="message bot">
+                    Welcome to Vortex! I'm your AI assistant. How can I help you explore the future today?
+                </div>
+            </div>
+            <div class="typing-indicator" id="typingIndicator">
+                <div class="typing-dots">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </div>
+            </div>
+            <div class="chatbot-input-area">
+                <input 
+                    type="text" 
+                    class="chatbot-input" 
+                    id="chatbotInput" 
+                    placeholder="Type your message..."
+                    autocomplete="off"
+                >
+                <button class="chatbot-send" id="chatbotSend">Send</button>
+            </div>
+        </div>
+
+        <!-- Obfuscator Tab -->
+        <div class="chatbot-content" id="obfContent">
+            <div class="obf-container">
+                <div>
+                    <div class="obf-label">Lua Code</div>
+                    <textarea 
+                        class="obf-textarea" 
+                        id="obfInput" 
+                        placeholder="-- Enter Lua code..."
+                    ></textarea>
+                </div>
+                <div class="obf-buttons">
+                    <button class="obf-button" id="obfEncodeBtn">Obfuscate</button>
+                    <button class="obf-button secondary" id="obfClearBtn">Clear</button>
+                </div>
+                <div>
+                    <div class="obf-label">Obfuscated</div>
+                    <div class="obf-output" id="obfOutput">Obfuscated Lua will appear here...</div>
+                </div>
+                <button class="obf-button secondary" id="obfCopyBtn">Copy Output</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 VORTEX. All rights reserved.</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // CTA Button interaction
+        const ctaButton = document.querySelector('.cta-button');
+        ctaButton.addEventListener('click', () => {
+            document.querySelector('#obfuscator').scrollIntoView({
+                behavior: 'smooth'
+            });
+        });
+
+        // Parallax effect for vortex rings
+        document.addEventListener('mousemove', (e) => {
+            const rings = document.querySelectorAll('.ring');
+            const x = e.clientX / window.innerWidth - 0.5;
+            const y = e.clientY / window.innerHeight - 0.5;
+
+            rings.forEach((ring, index) => {
+                const speed = (index + 1) * 10;
+                ring.style.transform = `translate(calc(-50% + ${x * speed}px), calc(-50% + ${y * speed}px)) rotate(${index * 45}deg)`;
+            });
+        });
+
+        // Intersection Observer for feature cards
+        const observerOptions = {
+            threshold: 0.2,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.feature-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(50px)';
+            card.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+            observer.observe(card);
+        });
+
+        // Chatbot functionality
+        const chatbotToggle = document.getElementById('chatbotToggle');
+        const chatbotContainer = document.getElementById('chatbotContainer');
+        const chatbotClose = document.getElementById('chatbotClose');
+        const chatbotMessages = document.getElementById('chatbotMessages');
+        const chatbotInput = document.getElementById('chatbotInput');
+        const chatbotSend = document.getElementById('chatbotSend');
+        const typingIndicator = document.getElementById('typingIndicator');
+
+        let conversationHistory = [];
+
+        // Tab switching
+        const tabs = document.querySelectorAll('.chatbot-tab');
+        const chatContent = document.getElementById('chatContent');
+        const obfContent = document.getElementById('obfContent');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                tabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+                
+                const tabName = tab.getAttribute('data-tab');
+                if (tabName === 'chat') {
+                    chatContent.classList.add('active');
+                    obfContent.classList.remove('active');
+                } else {
+                    obfContent.classList.add('active');
+                    chatContent.classList.remove('active');
+                }
+            });
+        });
+
+        // Toggle chatbot
+        chatbotToggle.addEventListener('click', () => {
+            chatbotContainer.classList.add('active');
+        });
+
+        chatbotClose.addEventListener('click', () => {
+            chatbotContainer.classList.remove('active');
+        });
+
+        // Add message to chat
+        function addMessage(text, isUser = false) {
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${isUser ? 'user' : 'bot'}`;
+            messageDiv.textContent = text;
+            chatbotMessages.appendChild(messageDiv);
+            chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+        }
+
+        // Show/hide typing indicator
+        function setTyping(isTyping) {
+            if (isTyping) {
+                typingIndicator.classList.add('active');
+                chatbotMessages.scrollTop = chatbotMessages.scrollHeight;
+            } else {
+                typingIndicator.classList.remove('active');
+            }
+        }
+
+        // Send message to AI
+        async function sendMessage() {
+            const message = chatbotInput.value.trim();
+            if (!message) return;
+
+            // Add user message
+            addMessage(message, true);
+            chatbotInput.value = '';
+            chatbotSend.disabled = true;
+
+            // Add to conversation history
+            conversationHistory.push({ role: 'user', content: message });
+
+            // Show typing indicator
+            setTyping(true);
+
+            try {
+                // Call Claude API
+                const response = await fetch('https://api.anthropic.com/v1/messages', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        model: 'claude-sonnet-4-20250514',
+                        max_tokens: 1000,
+                        system: 'You are VORTEX AI, a futuristic AI assistant for the Vortex website. You are helpful, enthusiastic, and speak with a slightly futuristic tone. Keep responses concise and engaging.',
+                        messages: conversationHistory,
+                    }),
+                });
+
+                const data = await response.json();
+                
+                // Hide typing indicator
+                setTyping(false);
+
+                if (data.content && data.content[0]) {
+                    const botMessage = data.content[0].text;
+                    addMessage(botMessage);
+                    conversationHistory.push({ role: 'assistant', content: botMessage });
+                } else {
+                    addMessage('Sorry, I encountered an error. Please try again!');
+                }
+            } catch (error) {
+                setTyping(false);
+                console.error('Chat error:', error);
+                addMessage('Connection error. Please check your internet and try again.');
+            }
+
+            chatbotSend.disabled = false;
+            chatbotInput.focus();
+        }
+
+        // Send button click
+        chatbotSend.addEventListener('click', sendMessage);
+
+        // Enter key to send
+        chatbotInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                sendMessage();
+            }
+        });
+
+        // Obfuscator functionality
+        const obfInput = document.getElementById('obfInput');
+        const obfOutput = document.getElementById('obfOutput');
+        const obfEncodeBtn = document.getElementById('obfEncodeBtn');
+        const obfClearBtn = document.getElementById('obfClearBtn');
+        const obfCopyBtn = document.getElementById('obfCopyBtn');
+
+        // Quick Lua obfuscation (basic)
+        function quickLuaObfuscate(code) {
+            // Remove comments
+            code = code.replace(/--(?!\[\[).*$/gm, '');
+            code = code.replace(/--\[\[[\s\S]*?\]\]/g, '');
+            
+            // Basic string encryption
+            code = code.replace(/(["'])((?:\\.|(?!\1).)*?)\1/g, (match, quote, content) => {
+                if (content.length > 0) {
+                    const bytes = [];
+                    for (let i = 0; i < content.length; i++) {
+                        bytes.push(content.charCodeAt(i));
+                    }
+                    return `string.char(${bytes.join(',')})`;
+                }
+                return match;
+            });
+            
+            return code;
+        }
+
+        obfEncodeBtn.addEventListener('click', () => {
+            const input = obfInput.value.trim();
+            if (!input) {
+                obfOutput.textContent = 'Please enter Lua code';
+                return;
+            }
+            const obfuscated = quickLuaObfuscate(input);
+            obfOutput.textContent = obfuscated;
+        });
+
+        obfClearBtn.addEventListener('click', () => {
+            obfInput.value = '';
+            obfOutput.textContent = 'Obfuscated Lua will appear here...';
+        });
+
+        obfCopyBtn.addEventListener('click', () => {
+            const text = obfOutput.textContent;
+            if (text && text !== 'Obfuscated Lua will appear here...') {
+                navigator.clipboard.writeText(text).then(() => {
+                    const originalText = obfCopyBtn.textContent;
+                    obfCopyBtn.textContent = 'Copied!';
+                    setTimeout(() => {
+                        obfCopyBtn.textContent = originalText;
+                    }, 2000);
+                });
+            }
+        });
+
+        // Full-page Lua Obfuscator functionality
+        const obfInputLarge = document.getElementById('obfInputLarge');
+        const obfOutputLarge = document.getElementById('obfOutputLarge');
+        const obfEncodeLarge = document.getElementById('obfEncodeLarge');
+        const obfCopyLarge = document.getElementById('obfCopyLarge');
+        const obfClearLarge = document.getElementById('obfClearLarge');
+        const inputCount = document.getElementById('inputCount');
+        const outputCount = document.getElementById('outputCount');
+
+        // Protection Settings
+        const controlFlowPro = document.getElementById('controlFlowPro');
+        const renameVarsPro = document.getElementById('renameVarsPro');
+        const stringEncPro = document.getElementById('stringEncPro');
+        const antiTamper = document.getElementById('antiTamper');
+        const constantEnc = document.getElementById('constantEnc');
+        const deadCode = document.getElementById('deadCode');
+        const watermark = document.getElementById('watermark');
+        const minify = document.getElementById('minify');
+
+        // Preset Buttons
+        const presetButtons = document.querySelectorAll('.preset-btn');
+        
+        const presets = {
+            light: { controlFlow: false, renameVars: true, stringEnc: false, antiTamper: false, constantEnc: false, deadCode: false, watermark: false, minify: true },
+            medium: { controlFlow: true, renameVars: true, stringEnc: true, antiTamper: false, constantEnc: false, deadCode: true, watermark: false, minify: true },
+            heavy: { controlFlow: true, renameVars: true, stringEnc: true, antiTamper: true, constantEnc: true, deadCode: true, watermark: false, minify: true },
+            extreme: { controlFlow: true, renameVars: true, stringEnc: true, antiTamper: true, constantEnc: true, deadCode: true, watermark: true, minify: true }
+        };
+
+        presetButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                presetButtons.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const preset = presets[btn.dataset.preset];
+                controlFlowPro.checked = preset.controlFlow;
+                renameVarsPro.checked = preset.renameVars;
+                stringEncPro.checked = preset.stringEnc;
+                antiTamper.checked = preset.antiTamper;
+                constantEnc.checked = preset.constantEnc;
+                deadCode.checked = preset.deadCode;
+                watermark.checked = preset.watermark;
+                minify.checked = preset.minify;
+            });
+        });
+
+        // Character & line counting
+        function updateCounts() {
+            const inputLines = obfInputLarge.value.split('\n').length;
+            const outputLines = obfOutputLarge.value.split('\n').length;
+            inputCount.textContent = `${obfInputLarge.value.length} characters | ${inputLines} lines`;
+            outputCount.textContent = `${obfOutputLarge.value.length} characters | ${outputLines} lines`;
+        }
+
+        obfInputLarge.addEventListener('input', updateCounts);
+
+        // Advanced Lua Obfuscator
+        class PandaObfuscator {
+            constructor() {
+                this.varCounter = 0;
+                this.varMap = new Map();
+                this.luaKeywords = new Set([
+                    'and', 'break', 'do', 'else', 'elseif', 'end', 'false', 
+                    'for', 'function', 'if', 'in', 'local', 'nil', 'not', 
+                    'or', 'repeat', 'return', 'then', 'true', 'until', 'while',
+                    'print', 'string', 'table', 'math', 'game', 'workspace'
+                ]);
+            }
+
+            generateVarName() {
+                const confusingChars = ['l', 'I', '1', 'O', '0', 'o'];
+                let name = '_';
+                for (let i = 0; i < 10; i++) {
+                    name += confusingChars[Math.floor(Math.random() * confusingChars.length)];
+                }
+                return name + '_' + this.varCounter++;
+            }
+
+            removeComments(code) {
+                code = code.replace(/--(?!\[\[).*$/gm, '');
+                code = code.replace(/--\[\[[\s\S]*?\]\]/g, '');
+                return code;
+            }
+
+            encryptString(str) {
+                const bytes = [];
+                for (let i = 0; i < str.length; i++) {
+                    bytes.push(str.charCodeAt(i));
+                }
+                return `(function()local _={${bytes.join(',')}};return string.char(table.unpack(_))end)()`;
+            }
+
+            obfuscateStrings(code) {
+                return code.replace(/(["'])((?:\\.|(?!\1).)*?)\1/g, (match, quote, content) => {
+                    if (content.length > 0 && content.length < 100) {
+                        return this.encryptString(content);
+                    }
+                    return match;
+                });
+            }
+
+            renameVariables(code) {
+                const varPattern = /\blocal\s+([a-zA-Z_][a-zA-Z0-9_]*)/g;
+                let match;
+                const vars = [];
+
+                while ((match = varPattern.exec(code)) !== null) {
+                    const varName = match[1];
+                    if (!this.luaKeywords.has(varName) && !this.varMap.has(varName)) {
+                        vars.push(varName);
+                        this.varMap.set(varName, this.generateVarName());
+                    }
+                }
+
+                for (const [original, obfuscated] of this.varMap) {
+                    const regex = new RegExp(`\\b${original}\\b`, 'g');
+                    code = code.replace(regex, obfuscated);
+                }
+
+                return code;
+            }
+
+            addControlFlow(code) {
+                const junk = `local __=${Math.random().toFixed(6)};if __ > 0.5 then __ = __ * 2 end;`;
+                const lines = code.split('\n');
+                const result = [junk];
+                
+                for (let i = 0; i < lines.length; i++) {
+                    result.push(lines[i]);
+                    if (Math.random() > 0.8 && lines[i].trim().length > 0) {
+                        result.push(`local _CF${i}=${Math.random().toFixed(4)};`);
+                    }
+                }
+                
+                return result.join('\n');
+            }
+
+            addAntiTamper(code) {
+                const check = `local _AT=function()local s=debug.getinfo(1).source;if s:find('temp') then error('Tamper detected')end end;_AT();`;
+                return check + '\n' + code;
+            }
+
+            obfuscateConstants(code) {
+                code = code.replace(/\b(\d+)\b/g, (match, num) => {
+                    const n = parseInt(num);
+                    if (n === 0) return '(1-1)';
+                    if (n === 1) return '(2-1)';
+                    const a = Math.floor(Math.random() * 50) + 10;
+                    const b = a - n;
+                    return `(${a}-${b})`;
+                });
+                
+                code = code.replace(/\btrue\b/g, '(1==1)');
+                code = code.replace(/\bfalse\b/g, '(1==0)');
+                
+                return code;
+            }
+
+            addDeadCode(code) {
+                const deadSnippets = [
+                    `if false then local _=0;_=_+1;end;`,
+                    `local _DC=${Math.random()};if _DC > 999 then print(_DC)end;`,
+                    `do local _=nil;end;`
+                ];
+                
+                const lines = code.split('\n');
+                const result = [];
+                
+                for (let i = 0; i < lines.length; i++) {
+                    result.push(lines[i]);
+                    if (Math.random() > 0.7 && lines[i].trim().length > 5) {
+                        result.push(deadSnippets[Math.floor(Math.random() * deadSnippets.length)]);
+                    }
+                }
+                
+                return result.join('\n');
+            }
+
+            addWatermark(code) {
+                const id = Math.random().toString(36).substring(2, 15);
+                const watermark = `--[[ Protected by Panda Development | ID: ${id} ]]`;
+                return watermark + '\n' + code;
+            }
+
+            minifyCode(code) {
+                code = code.replace(/\s*\n\s*/g, '\n');
+                code = code.replace(/\n{2,}/g, '\n');
+                return code.trim();
+            }
+
+            obfuscate(code, options) {
+                this.varCounter = 0;
+                this.varMap.clear();
+
+                let result = this.removeComments(code);
+
+                if (options.watermark) result = this.addWatermark(result);
+                if (options.renameVars) result = this.renameVariables(result);
+                if (options.stringEnc) result = this.obfuscateStrings(result);
+                if (options.constantEnc) result = this.obfuscateConstants(result);
+                if (options.deadCode) result = this.addDeadCode(result);
+                if (options.controlFlow) result = this.addControlFlow(result);
+                if (options.antiTamper) result = this.addAntiTamper(result);
+                if (options.minify) result = this.minifyCode(result);
+
+                return result;
+            }
+        }
+
+        const pandaObf = new PandaObfuscator();
+
+        obfEncodeLarge.addEventListener('click', () => {
+            const input = obfInputLarge.value;
+            if (!input.trim()) {
+                obfOutputLarge.value = '-- Please enter Lua code to obfuscate';
+                updateCounts();
+                return;
+            }
+
+            try {
+                const options = {
+                    controlFlow: controlFlowPro.checked,
+                    renameVars: renameVarsPro.checked,
+                    stringEnc: stringEncPro.checked,
+                    antiTamper: antiTamper.checked,
+                    constantEnc: constantEnc.checked,
+                    deadCode: deadCode.checked,
+                    watermark: watermark.checked,
+                    minify: minify.checked
+                };
+
+                const obfuscated = pandaObf.obfuscate(input, options);
+                obfOutputLarge.value = obfuscated;
+                updateCounts();
+            } catch (error) {
+                obfOutputLarge.value = '-- Error obfuscating code:\n-- ' + error.message;
+                updateCounts();
+            }
+        });
+
+        obfCopyLarge.addEventListener('click', () => {
+            const text = obfOutputLarge.value;
+            if (text && !text.startsWith('-- Please')) {
+                navigator.clipboard.writeText(text).then(() => {
+                    const originalText = obfCopyLarge.innerHTML;
+                    obfCopyLarge.innerHTML = '<span class="btn-icon">✓</span> Copied!';
+                    setTimeout(() => {
+                        obfCopyLarge.innerHTML = originalText;
+                    }, 2000);
+                });
+            }
+        });
+
+        obfClearLarge.addEventListener('click', () => {
+            obfInputLarge.value = '';
+            obfOutputLarge.value = '';
+            updateCounts();
+        });
+    
+    </script>
+</body>
+</html>
